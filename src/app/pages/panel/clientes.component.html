@@ -1,0 +1,98 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-header__title">Clientes</h1>
+    <p class="page-header__desc">Gestiona tu base de clientes</p>
+  </div>
+  <div class="flex gap-2 flex-wrap">
+    <button class="btn btn-ghost" (click)="exportCSV()">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      CSV
+    </button>
+    <button class="btn btn-ghost" (click)="exportJSON()">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      JSON
+    </button>
+    <button class="btn btn-primary" (click)="openNew()">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      Nuevo Cliente
+    </button>
+  </div>
+</div>
+
+<div class="mb-4">
+  <div class="relative">
+    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <input type="text" class="input" style="padding-left:40px;" placeholder="Buscar por nombre, email o teléfono..." (input)="onSearch($event)" />
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Dirección</th>
+        <th>Registro</th>
+        <th>Última Visita</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (cliente of filteredClientes(); track cliente.id) {
+        <tr>
+          <td style="font-weight:500;color:#04202C;">{{ cliente.nombre }}</td>
+          <td>{{ cliente.email }}</td>
+          <td class="mono">{{ cliente.telefono }}</td>
+          <td>{{ cliente.direccion }}</td>
+          <td class="mono">{{ cliente.fecha_registro }}</td>
+          <td class="mono">{{ cliente.ultima_visita }}</td>
+          <td>
+            <div class="flex gap-1">
+              <button class="btn btn-icon" (click)="openEdit(cliente)" title="Editar">
+                <svg style="width:16px;height:16px" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              </button>
+              <button class="btn btn-icon" style="color:#DC2626;" (click)="deleteCliente(cliente.id)" title="Eliminar">
+                <svg style="width:16px;height:16px" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7">
+            <div class="empty-state">
+              <svg class="empty-state__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <p class="empty-state__title">No se encontraron clientes</p>
+              <p class="empty-state__desc">Intenta con otra búsqueda</p>
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (showModal()) {
+  <div class="overlay" (click)="closeModal()">
+    <div class="modal-card animate-scaleIn" (click)="$event.stopPropagation()">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="font-display text-lg font-bold text-[#04202C]">{{ editingCliente() ? 'Editar Cliente' : 'Nuevo Cliente' }}</h2>
+        <button class="btn btn-icon" (click)="closeModal()">
+          <svg style="width:16px;height:16px" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form [formGroup]="clienteForm" (ngSubmit)="onSubmit()" class="space-y-4">
+        <div><label class="label">Nombre completo</label><input class="input" formControlName="nombre" placeholder="Nombre del cliente"></div>
+        <div><label class="label">Email</label><input class="input" type="email" formControlName="email" placeholder="email&#64;ejemplo.com"></div>
+        <div><label class="label">Teléfono</label><input class="input" type="tel" formControlName="telefono" placeholder="+1-555-0000"></div>
+        <div><label class="label">Dirección</label><input class="input" formControlName="direccion" placeholder="Dirección completa"></div>
+        <div class="flex gap-3 justify-end pt-2">
+          <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">{{ editingCliente() ? 'Guardar Cambios' : 'Crear Cliente' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

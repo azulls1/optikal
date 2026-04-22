@@ -1,0 +1,48 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-header__title">Costos y Márgenes</h1>
+    <p class="page-header__desc">Configura los márgenes de ganancia y costos del negocio</p>
+  </div>
+</div>
+
+@if (saved()) {
+  <div class="alert alert-success mb-4">
+    <svg class="alert__icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <div class="alert__content">Configuración guardada exitosamente.</div>
+  </div>
+}
+
+<form [formGroup]="costosForm" (ngSubmit)="onSave()" class="space-y-5">
+  <div class="card-section">
+    <h3 class="font-display text-base font-bold text-[#04202C] mb-4">Márgenes de Ganancia (%)</h3>
+    <div class="form-grid">
+      <div><label class="label">Margen General</label><input class="input" type="number" formControlName="margen_general" min="0" max="100"></div>
+      <div><label class="label">Margen Monturas</label><input class="input" type="number" formControlName="margen_monturas" min="0" max="100"></div>
+      <div><label class="label">Margen Lentes</label><input class="input" type="number" formControlName="margen_lentes" min="0" max="100"></div>
+      <div><label class="label">Margen Lentes de Contacto</label><input class="input" type="number" formControlName="margen_contacto" min="0" max="100"></div>
+    </div>
+  </div>
+
+  <div class="card-section">
+    <h3 class="font-display text-base font-bold text-[#04202C] mb-4">Descuentos (%)</h3>
+    <div class="form-grid">
+      <div><label class="label">Descuento Maximo</label><input class="input" type="number" formControlName="descuento_maximo" min="0" max="100"></div>
+      <div><label class="label">Descuento Cliente Frecuente</label><input class="input" type="number" formControlName="descuento_frecuente" min="0" max="100"></div>
+      <div><label class="label">Descuento Mayoreo</label><input class="input" type="number" formControlName="descuento_mayoreo" min="0" max="100"></div>
+    </div>
+  </div>
+
+  <div class="card-section">
+    <h3 class="font-display text-base font-bold text-[#04202C] mb-4">Otros Costos</h3>
+    <div class="form-grid">
+      <div><label class="label">Impuesto (%)</label><input class="input" type="number" formControlName="impuesto" min="0" max="100"></div>
+      <div><label class="label">Costo de Envio ($)</label><input class="input" type="number" formControlName="costo_envio" min="0"></div>
+      <div><label class="label">Costo de Instalacion ($)</label><input class="input" type="number" formControlName="costo_instalacion" min="0"></div>
+    </div>
+  </div>
+
+  <div class="flex gap-3 justify-end">
+    <button type="button" class="btn btn-secondary" (click)="restore()">Restaurar Valores</button>
+    <button type="submit" class="btn btn-primary">Guardar Configuración</button>
+  </div>
+</form>

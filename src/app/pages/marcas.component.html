@@ -1,0 +1,56 @@
+<section class="dark-surface page-hero">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    <img src="assets/logos/logo_ia_withe.webp" alt="Óptica Principal" style="height:48px;width:auto;margin:0 auto 1.5rem;" class="animate-fadeInUp">
+    <span class="inline-block text-xs font-semibold text-[#9EADA3] uppercase tracking-wider mb-3 animate-fadeInUp">Nuestras marcas</span>
+    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white animate-fadeInUp" style="animation-delay:60ms;">Marcas que <span class="text-[#9EADA3]">Confiamos</span></h1>
+    <p class="mt-4 text-[#C9D1C8] max-w-xl mx-auto animate-fadeInUp" style="animation-delay:120ms;">Trabajamos con las mejores marcas del mercado para ofrecerte calidad, estilo y la última tecnología en lentes.</p>
+  </div>
+</section>
+
+<section class="py-16 px-6 bg-[#F7F8F7]">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 stagger-children">
+      @for (brand of brands; track brand.name) {
+        <div class="card hover-lift animate-fadeInUp" style="padding:32px;text-align:center;">
+          <div class="w-20 h-20 rounded-2xl gradient-primary flex items-center justify-center mx-auto mb-5">
+            <span class="font-display text-2xl font-bold text-white">{{ brand.name.charAt(0) }}</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-[#04202C] mb-1">{{ brand.name }}</h3>
+          <p class="text-sm text-[#7D8F84] mb-5">{{ brand.description }}</p>
+          <a href="tel:+1-555-0123" class="inline-flex items-center gap-1 text-sm font-medium text-[#5B7065] hover:text-[#04202C] transition-colors">
+            Consultar disponibilidad
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="py-16 px-6">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="font-display text-2xl font-bold text-[#04202C] text-center mb-10">¿Por qué nuestras marcas?</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 stagger-children">
+      @for (pillar of pillars; track pillar.title) {
+        <div class="text-center animate-fadeInUp">
+          <div class="w-14 h-14 rounded-xl bg-[#EFF2F0] flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-[#5B7065]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="pillar.iconPath"/></svg>
+          </div>
+          <h3 class="font-display text-base font-bold text-[#04202C] mb-2">{{ pillar.title }}</h3>
+          <p class="text-sm text-[#7D8F84] leading-relaxed">{{ pillar.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="dark-surface gradient-primary py-16 px-6 text-center">
+  <div class="max-w-2xl mx-auto animate-fadeInUp">
+    <h2 class="font-display text-3xl font-bold text-white mb-4">¿Te interesa alguna marca?</h2>
+    <p class="text-[#C9D1C8] mb-8">Contáctanos para conocer disponibilidad y precios.</p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a href="tel:+1-555-0123" class="btn btn-cta" style="background:#5B7065;color:white;">Llamar ahora</a>
+      <a routerLink="/contacto" class="btn btn-ghost--on-dark">Contactar</a>
+    </div>
+  </div>
+</section>

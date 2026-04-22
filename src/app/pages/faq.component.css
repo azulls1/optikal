@@ -1,0 +1,33 @@
+.page-hero {
+  background: linear-gradient(135deg, #04202C 0%, #5B7065 50%, #C9D1C8 100%);
+  padding: 10rem 0 4rem;
+}
+
+.faq-open {
+  box-shadow: 0 0 0 1px rgba(4, 32, 44, 0.1);
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.faq-sidebar {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 8rem 0 3rem;
+  }
+
+  .faq-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-sidebar {
+    order: -1;
+  }
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://optica-principal.com/sitemap.xml

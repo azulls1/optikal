@@ -1,0 +1,37 @@
+<div class="login-page gradient-hero">
+  <div class="card animate-scaleIn" style="max-width:420px;width:100%;padding:40px;">
+    <div class="text-center mb-6">
+      <div class="mx-auto mb-4">
+        <img src="assets/logos/logo-iagentek.webp" alt="Óptica Principal" style="height:48px;width:auto;margin:0 auto;filter:brightness(0);">
+      </div>
+      <h1 class="font-display text-xl font-bold text-[#04202C]">Óptica Principal</h1>
+      <p class="text-sm text-[#7D8F84]">Panel Administrativo</p>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="alert alert-error mb-4">
+        <svg class="alert__icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        <div class="alert__content">{{ errorMessage() }}</div>
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4">
+      <div>
+        <label class="label">Correo electrónico</label>
+        <input class="input" type="email" formControlName="email" placeholder="admin&#64;optica-principal.com">
+      </div>
+      <div>
+        <label class="label">Contraseña</label>
+        <input class="input" type="password" formControlName="password" placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-primary w-full justify-center" [disabled]="isLoading()">
+        {{ isLoading() ? 'Iniciando sesión...' : 'Iniciar Sesión' }}
+      </button>
+    </form>
+
+    <a routerLink="/" class="flex items-center justify-center gap-1 mt-6 text-sm text-[#5B7065] hover:text-[#04202C] transition-colors">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+      Volver al sitio público
+    </a>
+  </div>
+</div>

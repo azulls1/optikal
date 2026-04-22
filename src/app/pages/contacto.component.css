@@ -1,0 +1,21 @@
+.page-hero {
+  background: linear-gradient(135deg, #04202C 0%, #5B7065 50%, #C9D1C8 100%);
+  padding: 10rem 0 4rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 8rem 0 3rem;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
